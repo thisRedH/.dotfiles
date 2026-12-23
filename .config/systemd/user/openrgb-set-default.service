@@ -5,7 +5,9 @@ Requires=openrgb-server.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/openrgb --client 127.0.0.1:6742 --profile /home/redh/.config/OpenRGB/default.orp
+# Give the server time to detect all devices.
+ExecStartPre=/usr/bin/sleep 15
+ExecStart=/usr/bin/openrgb --client 127.0.0.1:6742 --profile default
 RemainAfterExit=yes
 
 [Install]

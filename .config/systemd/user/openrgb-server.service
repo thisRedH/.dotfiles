@@ -5,6 +5,8 @@ Wants=graphical-session.target
 
 [Service]
 Type=simple
+# Wait until login has granted access to the I2C devices (needed for the GPU).
+ExecStartPre=/bin/sh -c 'for i in $$(seq 30); do for d in /dev/i2c-*; do [ -w "$$d" ] && exit 0; done; sleep 1; done'
 ExecStart=/usr/bin/openrgb --server --server-host 127.0.0.1 --server-port 6742
 Restart=on-failure
 RestartSec=2
