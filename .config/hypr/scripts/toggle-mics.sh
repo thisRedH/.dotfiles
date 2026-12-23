@@ -12,6 +12,3 @@ done
 for mic in $mics; do
     pactl set-source-mute "$mic" "$state"
 done
-
-if [ "$state" = 1 ]; then msg="Microphones muted"; else msg="Microphones live"; fi
-notify-send -t 2000 -h string:x-canonical-private-synchronous:mic-toggle "$msg"

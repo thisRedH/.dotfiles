@@ -8,6 +8,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user start hypridle") -- use service to be able to restart and see logs
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
+    hl.exec_cmd("qs -p " .. os.getenv("HOME") .. "/.config/hypr/mic-indicator") -- mute badge
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 end)
 
