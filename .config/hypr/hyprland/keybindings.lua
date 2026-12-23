@@ -21,3 +21,8 @@ for _, nw in ipairs(namedWorkspaces) do
     hl.bind(mainMod .. " + CTRL + " .. nw.key, hl.dsp.focus({ workspace = nw.workspace }))
     hl.bind(mainMod .. " + CTRL + SHIFT + " .. nw.key, hl.dsp.window.move({ workspace = nw.workspace }))
 end
+
+-- Mute / unmute all microphones
+local toggleMics = os.getenv("HOME") .. "/.config/hypr/scripts/toggle-mics.sh"
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(toggleMics), { locked = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd(toggleMics), { locked = true })
