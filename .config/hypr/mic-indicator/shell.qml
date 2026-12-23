@@ -9,6 +9,25 @@ ShellRoot {
     property bool muted: false
     property point cursor: Qt.point(-100000, -100000)
 
+    // Keyboard light: Esc turns red while muted (OpenRGB profiles "muted" and "default").
+    property bool keyboardMuted: false
+    onMutedChanged: syncKeyboard()
+
+    function syncKeyboard() {
+        if (keyboard.running || keyboardMuted === muted)
+            return;
+        keyboardMuted = muted;
+        keyboard.command = ["openrgb", "--nodetect", "--client", "127.0.0.1:6742",
+            "--profile", muted ? "muted" : "default"];
+        keyboard.running = true;
+    }
+
+    Process {
+        id: keyboard
+        // Catch up if the mute state changed while this was running.
+        onRunningChanged: if (!running) root.syncKeyboard()
+    }
+
     // Poll the pointer only while muted; the badge itself takes no mouse input.
     Timer {
         interval: 100
