@@ -16,6 +16,10 @@ return {
         end,
     },
     {
+        "sainnhe/gruvbox-material",
+        priority = 500,
+    },
+    {
         "folke/tokyonight.nvim",
-    }
+    },
 }
